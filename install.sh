@@ -32,11 +32,9 @@ INSTALL_DIR="/opt/backend"
 LISTEN_ADDR="127.0.0.1:18888"
 EXPECTED_SHA="83154f74699690a8730778adfb30c86c6644091e18a9f0a4591bf92ba963f9f0"
 
-# >>> SỬA DÒNG NÀY: URL công khai tới binary của bạn (GitHub Release / R2 / S3...)
-DEFAULT_BINARY_URL=""
-# Ví dụ:
-# DEFAULT_BINARY_URL="https://github.com/user/repo/releases/download/v1/rel_backend_20261022"
-# DEFAULT_BINARY_URL="https://pub-xxxx.r2.dev/rel_backend_20261022"
+# Nguồn binary (GitHub Release của repo này).
+# Nếu host ở nơi khác (R2/S3), chỉ cần đổi URL bên dưới.
+DEFAULT_BINARY_URL="https://github.com/g9m2bf684v-ai/nyanpass-installer/releases/download/v1/rel_backend_20261022"
 
 # ------------------------------ THAM SỐ -------------------------------------
 DOMAIN=""
@@ -143,14 +141,18 @@ else
   log "Tải binary từ: $BINARY_URL"
   case "$BINARY_URL" in
     *.zip|*.ZIP)
-      curl -fL --retry 3 --connect-timeout 20 --max-time 900 -o "$TMP/bin.zip" "$BINARY_URL"
+      curl -fL --retry 3 --connect-timeout 20 --max-time 900 -o "$TMP/bin.zip" "$BINARY_URL" \
+        || die "Không tải được binary từ $BINARY_URL
+Kiểm tra: file đã upload lên Release chưa? Tag/ tên file có đúng không? Repo có public không?"
       unzip -oq "$TMP/bin.zip" -d "$TMP/bin"
       SRC="$(find "$TMP/bin" -type f -name 'rel_backend*' | head -1)"
       [ -n "$SRC" ] || die "Không tìm thấy rel_backend trong file zip."
       ;;
     *)
       SRC="$TMP/rel_backend"
-      curl -fL --retry 3 --connect-timeout 20 --max-time 900 -o "$SRC" "$BINARY_URL"
+      curl -fL --retry 3 --connect-timeout 20 --max-time 900 -o "$SRC" "$BINARY_URL" \
+        || die "Không tải được binary từ $BINARY_URL
+Kiểm tra: file đã upload lên Release chưa? Tag/ tên file có đúng không? Repo có public không?"
       ;;
   esac
   [ -s "$SRC" ] || die "File binary rỗng."
