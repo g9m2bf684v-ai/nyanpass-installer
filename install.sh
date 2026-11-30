@@ -3,8 +3,8 @@
 #  Nyanpass rel_backend - one-line installer cho Debian/Ubuntu amd64
 #
 #  Cách dùng:
-#    curl -fsSL https://raw.githubusercontent.com/<USER>/<REPO>/main/install.sh \
-#      | bash -s -- --domain=relay.example.com
+#    curl -fsSL https://raw.githubusercontent.com/g9m2bf684v-ai/nyanpass-installer/main/install.sh \
+#      | bash -s -- --domain=YOUR_DOMAIN
 #
 #  Tuỳ chọn:
 #    --domain=DOMAIN        (bắt buộc) tên miền đã trỏ về VPS
